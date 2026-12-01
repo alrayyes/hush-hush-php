@@ -9,6 +9,11 @@
 # intermediate shell.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# The Composer image has no ffi extension, which pact-php requires. Only
+# installing is affected: the Pact tests run on a PHP that has it.
+if [ "${1:-}" = install ]; then
+  set -- "$@" --ignore-platform-req=ext-ffi
+fi
 docker run --rm -u "$(id -u):$(id -g)" \
   -e COMPOSER_HOME=/tmp/composer-home -e HOME=/tmp \
   -e GIT_CONFIG_COUNT=1 \
