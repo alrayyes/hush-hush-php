@@ -44,8 +44,9 @@ a plain clone.
 
 Running the Pact consumer tests (`vendor/bin/phpunit --testsuite pact`)
 needs PHP's `ffi` extension enabled — `scripts/composer.sh` alone doesn't
-provide that (the Composer image has no `ffi` extension), so
-run those specifically through a PHP install that does, matching
+provide that (the Composer image has no `ffi` extension, so `install` skips
+that one platform requirement), so run those specifically through a PHP
+install that does, matching
 `ci.yml`'s `pact-consumer` job.
 
 Mutation testing (`composer infection`) needs a coverage driver (pcov or
