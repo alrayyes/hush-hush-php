@@ -9,11 +9,14 @@
 # intermediate shell.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-# The Composer image has no ffi extension, which pact-php requires. Only
-# installing is affected: the Pact tests run on a PHP that has it.
-if [ "${1:-}" = install ]; then
+# The Composer image has no ffi extension, which pact-php requires. Only the
+# commands that resolve or install packages check it: the Pact tests run on a
+# PHP that has it.
+case "${1:-}" in
+install | i | update | u | upgrade | require | r | remove | rm | uninstall)
   set -- "$@" --ignore-platform-req=ext-ffi
-fi
+  ;;
+esac
 docker run --rm -u "$(id -u):$(id -g)" \
   -e COMPOSER_HOME=/tmp/composer-home -e HOME=/tmp \
   -e GIT_CONFIG_COUNT=1 \
