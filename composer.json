@@ -10,7 +10,7 @@
   ],
   "require": {
     "php": ">=8.2",
-    "guzzlehttp/guzzle": "7.15.5",
+    "guzzlehttp/guzzle": "8.6.0",
     "psr/http-client": "1.0.3",
     "psr/http-factory": "1.1.0"
   },
