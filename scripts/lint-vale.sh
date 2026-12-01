@@ -10,10 +10,10 @@
 # which any earlier no-argument run does.
 set -eu
 
-VERSION=v3.17.1
-IMAGE="jdkato/vale:$VERSION"
-
 cd "$(dirname "$0")/.."
+
+# Pinned in docker/vale/Dockerfile, where Dependabot bumps it.
+IMAGE=$(./scripts/image.sh vale)
 
 if [ "$#" -eq 0 ]; then
   ./scripts/test-vale-pins.sh

@@ -34,7 +34,8 @@ grammar runs, static analysis and the rest) run at `pre-push`, and CI runs
 them all regardless. Run `./scripts/lint-vale.sh` once on a fresh clone to
 sync Vale's style packages, or the first commit that stages a Markdown file
 fails. `.vale.ini` pins each package to a release URL, so bump them by hand;
-the same script fails on an unpinned one.
+the same script fails on an unpinned one. The Vale image itself is pinned in
+`docker/vale/Dockerfile`, which Dependabot bumps.
 `./scripts/test-precommit-staged-only.sh` checks the staged-only promise
 against a deliberately broken, unstaged file.
 
