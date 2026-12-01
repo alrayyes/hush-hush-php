@@ -1,5 +1,25 @@
 # Changelog
 
+## [6.0.47](https://github.com/alrayyes/hush-hush-php/compare/v6.0.46...v6.0.47) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump phpunit/phpunit ([#318](https://github.com/alrayyes/hush-hush-php/issues/318)) ([84abdad](https://github.com/alrayyes/hush-hush-php/commit/84abdade2326cc87d5f703912420ba937bf65eb0))
+* **deps-dev:** bump the php-dependencies group across 1 directory with 3 updates ([#331](https://github.com/alrayyes/hush-hush-php/issues/331)) ([9eb26ce](https://github.com/alrayyes/hush-hush-php/commit/9eb26ce270e7cc9c7e456e5b85d0739c9addf8df))
+* **deps-dev:** bump the php-dependencies group with 2 updates ([#324](https://github.com/alrayyes/hush-hush-php/issues/324)) ([6b15992](https://github.com/alrayyes/hush-hush-php/commit/6b159920c7ca1309214e714160fac0bfb542bb82))
+* **deps-dev:** bump the php-dependencies group with 4 updates ([#320](https://github.com/alrayyes/hush-hush-php/issues/320)) ([c094d0e](https://github.com/alrayyes/hush-hush-php/commit/c094d0e7c9e504a5e319cf79c2e3c08da20edf97))
+* **deps-dev:** bump the php-dependencies group with 5 updates ([#323](https://github.com/alrayyes/hush-hush-php/issues/323)) ([b70706f](https://github.com/alrayyes/hush-hush-php/commit/b70706fc9a07ca2160bd5df05f0f9b3b461d2477))
+* **deps-dev:** bump the php-dependencies group with 6 updates ([#328](https://github.com/alrayyes/hush-hush-php/issues/328)) ([fa1e205](https://github.com/alrayyes/hush-hush-php/commit/fa1e2052227430b2c19ad53f7385fc35d2810486))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump sort-package-json ([#315](https://github.com/alrayyes/hush-hush-php/issues/315)) ([3a20f4c](https://github.com/alrayyes/hush-hush-php/commit/3a20f4cdbb088740da8321f1df63ce91de37bf38))
+* **deps-dev:** bump the tooling group across 1 directory with 2 updates ([#332](https://github.com/alrayyes/hush-hush-php/issues/332)) ([7e6d035](https://github.com/alrayyes/hush-hush-php/commit/7e6d035db035a30a85d3c6aef5003bf074adf8c7))
+* **deps-dev:** bump the tooling group with 2 updates ([#326](https://github.com/alrayyes/hush-hush-php/issues/326)) ([9b0f4e3](https://github.com/alrayyes/hush-hush-php/commit/9b0f4e3067b660c433f8c56e8a61b19ca091a2c7))
+* **deps-dev:** bump the tooling group with 3 updates ([#317](https://github.com/alrayyes/hush-hush-php/issues/317)) ([487e2bb](https://github.com/alrayyes/hush-hush-php/commit/487e2bbee1cddbd1183f79e02e2df9540076ceee))
+
 ## [6.0.46](https://github.com/alrayyes/hush-hush-php/compare/v6.0.45...v6.0.46) (2026-10-16)
 
 
