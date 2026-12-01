@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 # The pinned Composer image has no ffi extension, which pact-php requires, so
-# scripts/composer.sh has to waive it for the documented `install`, and only
-# that platform requirement, and only there. Docker is stubbed: this checks the
-# arguments Composer would get.
+# scripts/composer.sh has to waive it for the commands that check platform
+# requirements while resolving or installing, and only that one requirement, and
+# only there. Docker is stubbed: this checks the arguments Composer would get.
 set -eu
 
 cd "$(dirname "$0")/.."
@@ -31,6 +31,11 @@ expect() {
 
 expect "install --ignore-platform-req=ext-ffi" install
 expect "install --no-progress --ignore-platform-req=ext-ffi" install --no-progress
+for command in i update u upgrade; do
+  expect "$command --ignore-platform-req=ext-ffi" "$command"
+done
+expect "require vendor/package --ignore-platform-req=ext-ffi" require vendor/package
+expect "remove vendor/package --ignore-platform-req=ext-ffi" remove vendor/package
 expect "audit" audit
 expect "exec -- phpcs" exec -- phpcs
 
