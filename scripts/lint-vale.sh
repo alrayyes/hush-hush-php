@@ -16,6 +16,7 @@ IMAGE="jdkato/vale:$VERSION"
 cd "$(dirname "$0")/.."
 
 if [ "$#" -eq 0 ]; then
+  ./scripts/test-vale-pins.sh
   sync="vale sync && "
   files="README.md CONTRIBUTING.md CLAUDE.md SECURITY.md"
 else

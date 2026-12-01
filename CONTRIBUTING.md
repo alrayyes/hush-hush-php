@@ -33,7 +33,8 @@ network. Checks that scan the whole tree (`actionlint`, the full Vale and
 grammar runs, static analysis and the rest) run at `pre-push`, and CI runs
 them all regardless. Run `./scripts/lint-vale.sh` once on a fresh clone to
 sync Vale's style packages, or the first commit that stages a Markdown file
-fails.
+fails. `.vale.ini` pins each package to a release URL, so bump them by hand;
+the same script fails on an unpinned one.
 `./scripts/test-precommit-staged-only.sh` checks the staged-only promise
 against a deliberately broken, unstaged file.
 
