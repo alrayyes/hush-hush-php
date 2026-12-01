@@ -39,8 +39,8 @@ specific to this repo.
   it on the host, since the Composer wrapper image has no Docker) runs the
   official `phpdoc/phpdoc` image with no network, pinned by tag and digest
   in `docker/phpdoc/Dockerfile`, which Dependabot's docker ecosystem
-  tracks, as it does `docker/composer/`; the scripts read the pin back
-  through `scripts/image.sh`.
+  tracks, as it does `docker/composer/` and `docker/vale/`; the scripts read
+  the pin back through `scripts/image.sh`.
   `phpdocumentor/phpdocumentor` requires `league/flysystem ^1`, which has
   no fix for PKSA-w9tt-7782-78jx and which `roave/security-advisories`
   refuses to install (#295). Taking it out also dropped the `league/uri`
