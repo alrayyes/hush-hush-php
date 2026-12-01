@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.48](https://github.com/alrayyes/hush-hush-php/compare/v6.0.47...v6.0.48) (2026-12-01)
+
+
+### Bug Fixes
+
+* let the documented composer install finish without ext-ffi ([#341](https://github.com/alrayyes/hush-hush-php/issues/341)) ([274803b](https://github.com/alrayyes/hush-hush-php/commit/274803b255adc01b7266dd6cf18f57ff03675ba7))
+
 ## [6.0.47](https://github.com/alrayyes/hush-hush-php/compare/v6.0.46...v6.0.47) (2026-12-01)
 
 
