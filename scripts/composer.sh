@@ -13,7 +13,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # commands that resolve or install packages check it: the Pact tests run on a
 # PHP that has it.
 case "${1:-}" in
-install | i | update | u | upgrade | require | remove)
+install | i | update | u | upgrade | require | r | remove | rm | uninstall)
   set -- "$@" --ignore-platform-req=ext-ffi
   ;;
 esac

@@ -36,6 +36,9 @@ for command in i update u upgrade; do
 done
 expect "require vendor/package --ignore-platform-req=ext-ffi" require vendor/package
 expect "remove vendor/package --ignore-platform-req=ext-ffi" remove vendor/package
+for command in r rm uninstall; do
+  expect "$command vendor/package --ignore-platform-req=ext-ffi" "$command" vendor/package
+done
 expect "audit" audit
 expect "exec -- phpcs" exec -- phpcs
 
