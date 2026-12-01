@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.0.49](https://github.com/alrayyes/hush-hush-php/compare/v6.0.48...v6.0.49) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump guzzlehttp/guzzle ([#345](https://github.com/alrayyes/hush-hush-php/issues/345)) ([8916efe](https://github.com/alrayyes/hush-hush-php/commit/8916efe94fc76f4b84296786363eaa7ad8c0bc3e))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump the tooling group across 1 directory with 2 updates ([#346](https://github.com/alrayyes/hush-hush-php/issues/346)) ([5cd945a](https://github.com/alrayyes/hush-hush-php/commit/5cd945ab5c5e8cb379a069f4cf696b4662ba7b51))
+
 ## [6.0.48](https://github.com/alrayyes/hush-hush-php/compare/v6.0.47...v6.0.48) (2026-12-01)
 
 
