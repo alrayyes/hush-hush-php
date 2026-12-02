@@ -42,13 +42,18 @@ updates:
         patterns: ["*"]
         update-types: [major]
 
-  # The images the scripts run (Composer, phpDocumentor, Vale) are pinned in one-line
-  # Dockerfiles, because this ecosystem reads Dockerfiles and not shell scripts.
+  # The images the scripts run (Composer, phpDocumentor, Vale, ltex, actionlint,
+  # shellcheck, gitleaks) are pinned in one-line Dockerfiles, because this
+  # ecosystem reads Dockerfiles and not shell scripts.
   - package-ecosystem: docker
     directories:
       - /docker/composer
       - /docker/phpdoc
       - /docker/vale
+      - /docker/ltex
+      - /docker/actionlint
+      - /docker/shellcheck
+      - /docker/gitleaks
     schedule:
       interval: weekly
       day: monday
