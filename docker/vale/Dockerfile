@@ -1,1 +1,4 @@
-FROM jdkato/vale:v3.29.0@sha256:6cc1dc7b094ff1d93cee6af6a7ae7e46edf5a81fa4eb775e01e05bda0f2260a9
+# Not built into anything shipped. It is the only place the Vale image is pinned:
+# scripts/vale.sh reads this FROM line for the hooks, the package scripts and
+# CI, and Dependabot's docker ecosystem bumps it here.
+FROM ghcr.io/alrayyes/vale:0.2.0@sha256:ebff74647df97568f00a6aa9390058526c6e6d85191ccea967c1878c713fbab5

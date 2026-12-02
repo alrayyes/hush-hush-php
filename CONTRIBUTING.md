@@ -31,11 +31,12 @@ silently does nothing, which is worse than not having one.
 `{staged_files}`, fixers restage what they change, and nothing touches the
 network. Checks that scan the whole tree (`actionlint`, the full Vale and
 grammar runs, static analysis and the rest) run at `pre-push`, and CI runs
-them all regardless. Run `./scripts/lint-vale.sh` once on a fresh clone to
-sync Vale's style packages, or the first commit that stages a Markdown file
-fails. `.vale.ini` pins each package to a release URL, so bump them by hand;
-the same script fails on an unpinned one. The Vale image itself is pinned in
-`docker/vale/Dockerfile`, which Dependabot bumps.
+them all regardless. Vale, the grammar check, `actionlint` and the secret scan
+run from container images, so a machine needs Docker and nothing else.
+`scripts/vale.sh` runs the [`alrayyes/vale`](https://github.com/alrayyes/vale)
+image, which carries the Google and `proselint` styles, and
+`scripts/hook-tool.sh` runs the rest. Each image is pinned once, by tag and
+digest, in `docker/<tool>/Dockerfile`, which Dependabot bumps.
 `./scripts/test-precommit-staged-only.sh` checks the staged-only promise
 against a deliberately broken, unstaged file.
 

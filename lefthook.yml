@@ -44,8 +44,8 @@ pre-commit:
       glob: "*.md"
       run: bunx markdownlint-cli2 --no-globs {staged_files}
 
-    # Only the files scripts/lint-vale.sh lints, and no style sync: a commit
-    # judges what it contains and fetches nothing.
+    # Only the files scripts/lint-vale.sh lints: a commit judges what it
+    # contains.
     - name: vale
       glob:
         - README.md
@@ -95,7 +95,10 @@ pre-push:
     - name: sort-package-json:check
       run: bun run sort-package-json:check
 
-    # actionlint takes no file list and fetches its binary, so it runs over
-    # the whole tree here rather than at pre-commit.
+    # actionlint takes no file list, so it runs over the whole tree here
+    # rather than at pre-commit.
     - name: actionlint
-      run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+      run: ./scripts/hook-tool.sh actionlint
+
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/vale.sh scripts/lint-vale.sh scripts/lint-ltex.sh
