@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.54](https://github.com/alrayyes/hush-hush-php/compare/v6.0.53...v6.0.54) (2026-12-03)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump symfony/config and symfony/yaml to 6.4.51 ([#368](https://github.com/alrayyes/hush-hush-php/issues/368)) ([613da20](https://github.com/alrayyes/hush-hush-php/commit/613da20077962ee3219c1571d997cd266fc228db)), closes [#367](https://github.com/alrayyes/hush-hush-php/issues/367)
+
 ## [6.0.53](https://github.com/alrayyes/hush-hush-php/compare/v6.0.52...v6.0.53) (2026-12-02)
 
 
