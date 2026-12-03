@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.56](https://github.com/alrayyes/hush-hush-php/compare/v6.0.55...v6.0.56) (2026-12-03)
+
+
+### Bug Fixes
+
+* regenerate client from updated hush-hush spec ([#377](https://github.com/alrayyes/hush-hush-php/issues/377)) ([546735e](https://github.com/alrayyes/hush-hush-php/commit/546735e4a33a454f6d875a3ac68f98f143ef41b6))
+
 ## [6.0.55](https://github.com/alrayyes/hush-hush-php/compare/v6.0.54...v6.0.55) (2026-12-03)
 
 
