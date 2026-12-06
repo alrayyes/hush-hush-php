@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.0.1](https://github.com/alrayyes/hush-hush-php/compare/v7.0.0...v7.0.1) (2026-12-06)
+
+
+### Miscellaneous Chores
+
+* replace Prettier with Biome for Markdown and YAML ([#383](https://github.com/alrayyes/hush-hush-php/issues/383)) ([041a03a](https://github.com/alrayyes/hush-hush-php/commit/041a03aa0098ddb7d212c7831117a7b7c6ed610d))
+
 ## [7.0.0](https://github.com/alrayyes/hush-hush-php/compare/v6.0.56...v7.0.0) (2026-12-04)
 
 
