@@ -21,7 +21,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Unstaged and broken three ways: Prettier would rewrite it, markdownlint and
+# Unstaged and broken three ways: Biome would rewrite it, markdownlint and
 # Vale would flag it. If any pre-commit job read it, the hook would fail or
 # the bytes would change.
 printf '\n#bad heading   \n\n\n* item\n- item  \nThis is very utterly really bad.\n' >>"$dirty"

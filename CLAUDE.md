@@ -69,7 +69,7 @@ specific to this repo.
   (only `scaffold-go-api` does, per `skills/repo-creation/`) — every config
   file here was hand-assembled rather than cloned from a sibling.
 - **npm/bun for tooling only, PHP for everything else.** `package.json`
-  exists solely so commitlint/prettier/markdownlint/lefthook resolve and
+  exists solely so commitlint/biome/markdownlint/lefthook resolve and
   stay pinned — nothing here is JavaScript. Pinned to `bun@1.3.14`, not
   the org default of whatever's newest — `bun@1.4.0`'s default `bun.lock`
   (lockfileVersion 2) is incompatible with Dependabot's `bun` ecosystem
