@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.0.5](https://github.com/alrayyes/hush-hush-php/compare/v7.0.4...v7.0.5) (2026-12-12)
+
+
+### Bug Fixes
+
+* let callers read the audit log past the first page ([#399](https://github.com/alrayyes/hush-hush-php/issues/399)) ([d151268](https://github.com/alrayyes/hush-hush-php/commit/d151268630242c1355cd72c4abce9d1b1bc1716e))
+
 ## [7.0.4](https://github.com/alrayyes/hush-hush-php/compare/v7.0.3...v7.0.4) (2026-12-12)
 
 
