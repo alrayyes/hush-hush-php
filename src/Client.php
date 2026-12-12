@@ -221,6 +221,8 @@ final readonly class Client
      *
      * @throws ApiException If the server responds with anything other than 200
      *                      (e.g. 401 without a credential).
+     * @throws \InvalidArgumentException If `limit`, `cursor`, `after` or `before`
+     *                                   is out of range. No request is sent.
      */
     public function queryAuditLog(array $filter = []): array
     {
