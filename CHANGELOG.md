@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.0.8](https://github.com/alrayyes/hush-hush-php/compare/v7.0.7...v7.0.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* regenerate client from updated hush-hush spec ([#405](https://github.com/alrayyes/hush-hush-php/issues/405)) ([a8ba796](https://github.com/alrayyes/hush-hush-php/commit/a8ba796c272bd801318bf19abfce4f24599ffb3c))
+
 ## [7.0.7](https://github.com/alrayyes/hush-hush-php/compare/v7.0.6...v7.0.7) (2026-12-12)
 
 
