@@ -26,12 +26,16 @@ The SDK SHALL expose typed methods for creating, retrieving, updating, and delet
 - **WHEN** a caller invokes the get method for an existing object
 - **THEN** the SDK returns the object's ciphertext exactly as the server sent it (`application/octet-stream`), not a JSON-decoded value
 
-#### Scenario: Unauthenticated read succeeds without a credential
-- **WHEN** a caller invokes a read-only method (get, used-by, audit-log query) on a client constructed without a credential
-- **THEN** the call succeeds, since hush-hush requires a bearer token only on write paths (create/update/delete)
+#### Scenario: Get requires a credential
+- **WHEN** a caller invokes the get method on a client constructed without a credential
+- **THEN** the call fails with the server's 401, since hush-hush requires a write token, a session, or a consumer read token for a consumer in the object's `used_by`
+
+#### Scenario: Used-by works without a credential
+- **WHEN** a caller invokes the used-by method on a client constructed without a credential
+- **THEN** the call succeeds, since hush-hush requires no credential on that path
 
 ### Requirement: Audit log query
-The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`from`/`to` filters, returning the full matching result set as a single typed array. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or `Iterator` over it.
+The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`from`/`to` filters, returning the full matching result set as a single typed array. The method SHALL use the same credential as a write, since hush-hush requires one on that path. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or `Iterator` over it.
 
 #### Scenario: Query with filters
 - **WHEN** a caller invokes the audit-log query method with one or more filters set

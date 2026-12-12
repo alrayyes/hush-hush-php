@@ -39,10 +39,11 @@ final readonly class Client
 
     /**
      * @param string               $baseUrl    hush-hush's base URL, e.g. `https://hush-hush.example.com`.
-     * @param null|string          $apiKey     Bearer credential for write paths (create/update/delete).
-     *                                         Falls back to the `HUSH_HUSH_API_KEY` environment variable when
-     *                                         not supplied. Read paths (get, used-by, audit-log query) need
-     *                                         no credential at all.
+     * @param null|string          $apiKey     Bearer credential for the write paths (create/update/delete),
+     *                                         for get and for the audit-log query. Falls back to the
+     *                                         `HUSH_HUSH_API_KEY` environment variable when not supplied.
+     *                                         Used-by works without one, and a consumer read token also works
+     *                                         for get.
      * @param float                $timeout    per-request timeout, in seconds
      * @param int                  $maxRetries maximum retry attempts for network failures and 5xx/429 responses
      * @param null|ClientInterface $httpClient Override for the underlying HTTP client, mainly for tests.
@@ -114,14 +115,16 @@ final readonly class Client
 
     /**
      * Fetches an object's sealed ciphertext exactly as stored — this SDK never
-     * decrypts it, the same as the server. Needs no credential.
+     * decrypts it, the same as the server. Requires a credential: the API key,
+     * or a consumer read token for a consumer in the object's `used_by`.
      *
      * @param string      $slug   the object's slug
      * @param null|string $caller recorded in the audit log as the calling program's
      *                            self-reported identity
      *
      * @throws ApiException If the server responds with anything other than 200
-     *                      (e.g. 404 if no object exists under that slug).
+     *                      (e.g. 401 without a credential, 404 if no object exists
+     *                      under that slug).
      */
     public function getObject(string $slug, ?string $caller = null): string
     {
@@ -192,8 +195,8 @@ final readonly class Client
 
     /**
      * Queries the audit log — every create, read, update, and delete call is
-     * recorded here. Needs no credential. Filters combine with AND when more than
-     * one is given.
+     * recorded here. Requires a credential, like a write does. Filters combine
+     * with AND when more than one is given.
      *
      * hush-hush's `/audit-log` endpoint has no pagination parameters, so this
      * always returns the full matching result set as a single array, never a page
