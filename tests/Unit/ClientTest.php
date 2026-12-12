@@ -22,6 +22,11 @@ final class ClientTest extends TestCase
 {
     private const ENV_VAR = 'HUSH_HUSH_API_KEY';
 
+    protected function setUp(): void
+    {
+        putenv(self::ENV_VAR);
+    }
+
     protected function tearDown(): void
     {
         putenv(self::ENV_VAR);
@@ -199,6 +204,32 @@ final class ClientTest extends TestCase
         $query = $history[0]['request']->getUri()->getQuery();
         self::assertStringContainsString('from=2026-01-01T00%3A00%3A00%2B00%3A00', $query);
         self::assertStringContainsString('to=2026-01-02T00%3A00%3A00%2B00%3A00', $query);
+    }
+
+    #[Test]
+    public function sendsTheApiKeyWhenQueryingTheAuditLog(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(200, [], '[]')], $history, 'token');
+
+        $client->queryAuditLog();
+
+        self::assertSame('Bearer token', $history[0]['request']->getHeaderLine('Authorization'));
+    }
+
+    #[Test]
+    public function raisesTypedUnauthorizedErrorWhenQueryingTheAuditLogWithoutACredential(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(401, [], '{"error":"unauthorized"}')], $history);
+
+        try {
+            $client->queryAuditLog();
+            self::fail('expected an ApiException');
+        } catch (ApiException $e) {
+            self::assertSame(401, $e->status());
+            self::assertFalse($history[0]['request']->hasHeader('Authorization'));
+        }
     }
 
     #[Test]

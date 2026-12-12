@@ -37,6 +37,14 @@ The SDK SHALL expose typed methods for creating, retrieving, updating, and delet
 ### Requirement: Audit log query
 The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`from`/`to` filters, returning the full matching result set as a single typed array. The method SHALL use the same credential as a write, since hush-hush requires one on that path. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or `Iterator` over it.
 
+#### Scenario: Query sends the credential
+- **WHEN** a caller invokes the audit-log query method on a client constructed with a credential
+- **THEN** the request carries it as `Authorization: Bearer <credential>`
+
+#### Scenario: Query without a credential
+- **WHEN** a caller invokes the audit-log query method on a client constructed without a credential
+- **THEN** the SDK throws its typed exception with the server's 401, as for a write without a credential
+
 #### Scenario: Query with filters
 - **WHEN** a caller invokes the audit-log query method with one or more filters set
 - **THEN** the SDK sends them as query parameters and returns the matching entries, oldest first, as returned by the server

@@ -27,23 +27,22 @@ $client = new Client('https://hush-hush.example.com', 'your-api-key'); // or set
 // Create is a write operation — it needs the credential above.
 $client->createObject('my-first-secret', 'already-sealed-ciphertext');
 
-// Get needs a credential too: the API key, or a consumer read token for a
-// consumer in the object's used_by. Only the private key decrypts it.
+// Get needs a credential too: a write token, or a consumer read token whose
+// consumer is in the object's used_by. The value stays sealed either way.
 $value = $client->getObject('my-first-secret');
 echo 'got ' . strlen($value) . " bytes of sealed ciphertext\n";
 
-// The audit log records every read and write; querying it needs the API
-// key, like a write does, and returns the full matching result set (there's
+// The audit log records every read and write. Querying it needs the
+// credential above (a write token, not a consumer read token). It returns the full matching result set (there's
 // no pagination on this endpoint).
 foreach ($client->queryAuditLog() as $entry) {
     echo $entry->getAction() . ' ' . $entry->getObjectId() . ' ' . $entry->getTimestamp()->format(DATE_ATOM) . "\n";
 }
 ```
 
-The API key is required for write operations (create/update/delete), for
-get and for the audit-log query; used-by works without one. A consumer read
-token for a consumer in the object's `used_by` also works for get. A per-call
-`$caller` argument, accepted by create/get/update/delete, is optional. See the
+The API key is required for write operations (create/update/delete), get and
+the audit log; used-by works without one, and so does health. A per-call `$caller`
+argument, accepted by create/get/update/delete, is optional. See the
 [full API reference](https://alrayyes.github.io/hush-hush-php/) for
 everything else. The latest green run's test and coverage reports are at
 <https://apis.ryankes.eu/hush-hush-php/reports/>.
