@@ -207,6 +207,64 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
+    public function sendsAuditLogPagingAndOrderingAsQueryParameters(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(200, [], '[]')], $history);
+
+        $client->queryAuditLog([
+            'limit' => 500,
+            'after' => 3,
+            'before' => 9,
+            'cursor' => 7,
+            'sort' => 'object_id',
+            'order' => 'desc',
+        ]);
+
+        parse_str($history[0]['request']->getUri()->getQuery(), $query);
+        self::assertSame([
+            'after' => '3',
+            'before' => '9',
+            'sort' => 'object_id',
+            'order' => 'desc',
+            'cursor' => '7',
+            'limit' => '500',
+        ], $query);
+    }
+
+    #[Test]
+    public function asksForTheServersDefaultPageWhenNoPagingIsGiven(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(200, [], '[]')], $history);
+
+        $client->queryAuditLog();
+
+        parse_str($history[0]['request']->getUri()->getQuery(), $query);
+        self::assertSame(['order' => 'asc', 'limit' => '50'], $query);
+    }
+
+    #[Test]
+    public function readsPastTheFirstPageOfTheAuditLogWithACursor(): void
+    {
+        $entry = static fn (int $id): string => \sprintf(
+            '{"id":%d,"object_id":"my-object","action":"read","timestamp":"2026-01-01T00:00:00Z"}',
+            $id,
+        );
+        $history = [];
+        $client = self::mockedClient([
+            new Response(200, [], '[' . $entry(1) . ']'),
+            new Response(200, [], '[' . $entry(2) . ']'),
+        ], $history);
+
+        $first = $client->queryAuditLog(['limit' => 1]);
+        $second = $client->queryAuditLog(['limit' => 1, 'cursor' => $first[0]->getId()]);
+
+        self::assertSame(2, $second[0]->getId());
+        self::assertStringContainsString('cursor=1', $history[1]['request']->getUri()->getQuery());
+    }
+
+    #[Test]
     public function sendsTheApiKeyWhenQueryingTheAuditLog(): void
     {
         $history = [];

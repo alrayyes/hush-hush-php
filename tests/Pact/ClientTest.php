@@ -69,9 +69,8 @@ final class ClientTest extends TestCase
             ->setMethod('GET')
             ->setPath('/audit-log')
             ->addHeader('Authorization', $matcher->regex('Bearer pact-token', '^Bearer .+$'))
-            // Client::queryAuditLog() doesn't expose $limit or $order, so the
-            // generated AuditLogApi always sends its defaults (50, asc) on
-            // every real call.
+            // With no paging options Client::queryAuditLog() sends the server's
+            // own defaults (50, asc).
             ->setQuery(['limit' => '50', 'order' => 'asc'])
         ;
 
