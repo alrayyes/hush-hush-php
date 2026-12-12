@@ -32,7 +32,11 @@ final class ClientTest extends TestCase
         file_put_contents($sealedFile, 'sealed-bytes');
 
         $request = new ConsumerRequest();
-        $request->setMethod('GET')->setPath('/objects/my-object');
+        $request
+            ->setMethod('GET')
+            ->setPath('/objects/my-object')
+            ->addHeader('Authorization', (new Matcher())->regex('Bearer pact-token', '^Bearer .+$'))
+        ;
 
         $response = new ProviderResponse();
         $response->setStatus(200)->setBody(new Binary($sealedFile, 'application/octet-stream'));
@@ -46,7 +50,7 @@ final class ClientTest extends TestCase
             ->willRespondWith($response)
         ;
 
-        $client = new Client((string) $config->getBaseUri());
+        $client = new Client((string) $config->getBaseUri(), 'pact-token');
         $got = $client->getObject('my-object');
 
         self::assertSame('sealed-bytes', $got);

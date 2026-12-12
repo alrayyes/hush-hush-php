@@ -39,10 +39,10 @@ final readonly class Client
 
     /**
      * @param string               $baseUrl    hush-hush's base URL, e.g. `https://hush-hush.example.com`.
-     * @param null|string          $apiKey     Bearer credential for write paths (create/update/delete) and
-     *                                         the audit log. Falls back to the `HUSH_HUSH_API_KEY`
-     *                                         environment variable when not supplied. Get and used-by need
-     *                                         no credential at all.
+     * @param null|string          $apiKey     Bearer credential: a write token for create/update/delete and
+     *                                         the audit log; get also takes a consumer read token. Falls back
+     *                                         to the `HUSH_HUSH_API_KEY` environment variable when not
+     *                                         supplied. Health and used-by need no credential.
      * @param float                $timeout    per-request timeout, in seconds
      * @param int                  $maxRetries maximum retry attempts for network failures and 5xx/429 responses
      * @param null|ClientInterface $httpClient Override for the underlying HTTP client, mainly for tests.
@@ -114,7 +114,8 @@ final readonly class Client
 
     /**
      * Fetches an object's sealed ciphertext exactly as stored — this SDK never
-     * decrypts it, the same as the server. Needs no credential.
+     * decrypts it, the same as the server. Needs `apiKey`: a write token, or a
+     * consumer read token whose consumer is in the object's `used_by`.
      *
      * @param string      $slug   the object's slug
      * @param null|string $caller recorded in the audit log as the calling program's

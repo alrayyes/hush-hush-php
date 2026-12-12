@@ -22,6 +22,11 @@ final class ClientTest extends TestCase
 {
     private const ENV_VAR = 'HUSH_HUSH_API_KEY';
 
+    protected function setUp(): void
+    {
+        putenv(self::ENV_VAR);
+    }
+
     protected function tearDown(): void
     {
         putenv(self::ENV_VAR);

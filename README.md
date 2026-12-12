@@ -27,8 +27,8 @@ $client = new Client('https://hush-hush.example.com', 'your-api-key'); // or set
 // Create is a write operation — it needs the credential above.
 $client->createObject('my-first-secret', 'already-sealed-ciphertext');
 
-// Get needs no credential — hush-hush's confidentiality boundary is
-// "who holds a matching private key," not who's calling this endpoint.
+// Get needs a credential too: a write token, or a consumer read token whose
+// consumer is in the object's used_by. The value stays sealed either way.
 $value = $client->getObject('my-first-secret');
 echo 'got ' . strlen($value) . " bytes of sealed ciphertext\n";
 
@@ -40,8 +40,8 @@ foreach ($client->queryAuditLog() as $entry) {
 }
 ```
 
-The API key is required for write operations (create/update/delete) and for
-the audit log; get and used-by work without one. A per-call `$caller`
+The API key is required for write operations (create/update/delete), get and
+the audit log; health and used-by work without one. A per-call `$caller`
 argument, accepted by create/get/update/delete, is optional. See the
 [full API reference](https://alrayyes.github.io/hush-hush-php/) for
 everything else. The latest green run's test and coverage reports are at

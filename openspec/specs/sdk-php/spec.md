@@ -27,8 +27,12 @@ The SDK SHALL expose typed methods for creating, retrieving, updating, and delet
 - **THEN** the SDK returns the object's ciphertext exactly as the server sent it (`application/octet-stream`), not a JSON-decoded value
 
 #### Scenario: Unauthenticated read succeeds without a credential
-- **WHEN** a caller invokes a read-only method (get, used-by) on a client constructed without a credential
-- **THEN** the call succeeds, since hush-hush requires a bearer token on write paths (create/update/delete) and the audit log, not on these reads
+- **WHEN** a caller invokes the used-by method on a client constructed without a credential
+- **THEN** the call succeeds, since hush-hush asks for none on this read
+
+#### Scenario: Get without a credential
+- **WHEN** a caller invokes the get method on a client constructed without a credential
+- **THEN** the SDK throws its typed exception with the server's 401, since get takes a write token or a consumer read token
 
 ### Requirement: Audit log query
 The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`from`/`to` filters, returning the full matching result set as a single typed array. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or `Iterator` over it.
