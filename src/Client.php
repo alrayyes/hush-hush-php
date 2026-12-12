@@ -197,21 +197,32 @@ final readonly class Client
      * recorded here. Requires a credential: a write token, since a consumer read
      * token is refused. Filters combine with AND when more than one is given.
      *
-     * hush-hush's `/audit-log` endpoint has no pagination parameters, so this
-     * always returns the full matching result set as a single array, never a page
-     * plus a cursor.
+     * One call returns one page, not the whole log: 50 entries unless `limit`
+     * says otherwise, 500 at most, oldest first unless `sort` or `order` say
+     * otherwise. To read on, repeat the call with `cursor` set to the last
+     * entry's id and everything else unchanged. A page shorter than `limit` is
+     * the last one.
      *
-     * @param array{objectId?: string, caller?: string, actor?: string, from?: string, to?: string} $filter
-     *     Optional filters. `objectId` restricts to entries for that object id;
-     *     `caller` to entries recorded with that caller identity; `actor` to
-     *     entries authenticated by that verified actor (never self-reported,
-     *     unlike `caller`); `from`/`to` (ISO-8601 timestamps) bound the
-     *     timestamp range.
+     * @param array{
+     *     objectId?: string, caller?: string, actor?: string, from?: string, to?: string,
+     *     limit?: int, cursor?: int, after?: int, before?: int,
+     *     sort?: 'action'|'actor'|'object_id', order?: 'asc'|'desc'
+     * } $filter
+     *     Optional filters and paging. `objectId` restricts to entries for that
+     *     object id; `caller` to entries recorded with that caller identity;
+     *     `actor` to entries authenticated by that verified actor (never
+     *     self-reported, unlike `caller`); `from`/`to` (ISO-8601 timestamps)
+     *     bound the timestamp range. `limit` is the page size. `cursor` returns
+     *     what follows that entry in the chosen order. `after`/`before` bound
+     *     the entry ids; they do not follow `sort`, so page with `cursor`.
+     *     `sort` orders the whole log by a column, `order` gives the direction.
      *
-     * @return AuditLogEntry[]
+     * @return AuditLogEntry[] one page of matching entries
      *
      * @throws ApiException If the server responds with anything other than 200
      *                      (e.g. 401 without a credential).
+     * @throws \InvalidArgumentException If `limit`, `cursor`, `after` or `before`
+     *                                   is out of range. No request is sent.
      */
     public function queryAuditLog(array $filter = []): array
     {
@@ -224,6 +235,12 @@ final readonly class Client
                 // plain \DateTime crashes ObjectSerializer here.
                 isset($filter['from']) ? new Iso8601DateTime($filter['from']) : null,
                 isset($filter['to']) ? new Iso8601DateTime($filter['to']) : null,
+                $filter['after'] ?? null,
+                $filter['before'] ?? null,
+                $filter['sort'] ?? null,
+                $filter['order'] ?? 'asc',
+                $filter['cursor'] ?? null,
+                $filter['limit'] ?? 50,
             );
 
             if ($result instanceof Error) {

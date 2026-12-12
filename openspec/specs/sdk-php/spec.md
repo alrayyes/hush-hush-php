@@ -35,7 +35,7 @@ The SDK SHALL expose typed methods for creating, retrieving, updating, and delet
 - **THEN** the call succeeds, since hush-hush requires no credential on that path
 
 ### Requirement: Audit log query
-The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`from`/`to` filters, returning the full matching result set as a single typed array. The method SHALL use the same credential as a write, since hush-hush requires one on that path. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or `Iterator` over it.
+The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`actor`/`from`/`to` filters and `limit`/`cursor`/`after`/`before`/`sort`/`order` paging options. One call SHALL return one page as a single typed array, 50 entries unless `limit` says otherwise. The method SHALL use the same credential as a write, since hush-hush requires one on that path. The SDK SHALL NOT offer an `Iterator` that follows pages.
 
 #### Scenario: Query sends the credential
 - **WHEN** a caller invokes the audit-log query method on a client constructed with a credential
@@ -48,6 +48,10 @@ The SDK SHALL expose a typed method for querying the audit log with optional `ob
 #### Scenario: Query with filters
 - **WHEN** a caller invokes the audit-log query method with one or more filters set
 - **THEN** the SDK sends them as query parameters and returns the matching entries, oldest first, as returned by the server
+
+#### Scenario: Reading past the first page
+- **WHEN** more entries match than one page holds, and the caller repeats the query with `cursor` set to the last entry's id
+- **THEN** the SDK sends the cursor and returns the entries that follow, so every entry can be reached
 
 ### Requirement: Typed error mapping
 The SDK SHALL map any non-2xx HTTP response to a typed exception carrying the HTTP status code, the parsed error response body, and a request ID when the response provides one — never a bare string or the raw HTTP response.
