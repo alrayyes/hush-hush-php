@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.0.4](https://github.com/alrayyes/hush-hush-php/compare/v7.0.3...v7.0.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* send the API key when reading the audit log ([#391](https://github.com/alrayyes/hush-hush-php/issues/391)) ([8eb0325](https://github.com/alrayyes/hush-hush-php/commit/8eb032530bb3cc25cec30809d12e058d1e853d42))
+
 ## [7.0.3](https://github.com/alrayyes/hush-hush-php/compare/v7.0.2...v7.0.3) (2026-12-12)
 
 
