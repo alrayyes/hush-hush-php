@@ -39,9 +39,9 @@ final readonly class Client
 
     /**
      * @param string               $baseUrl    hush-hush's base URL, e.g. `https://hush-hush.example.com`.
-     * @param null|string          $apiKey     Bearer credential for write paths (create/update/delete).
-     *                                         Falls back to the `HUSH_HUSH_API_KEY` environment variable when
-     *                                         not supplied. Read paths (get, used-by, audit-log query) need
+     * @param null|string          $apiKey     Bearer credential for write paths (create/update/delete) and
+     *                                         the audit log. Falls back to the `HUSH_HUSH_API_KEY`
+     *                                         environment variable when not supplied. Get and used-by need
      *                                         no credential at all.
      * @param float                $timeout    per-request timeout, in seconds
      * @param int                  $maxRetries maximum retry attempts for network failures and 5xx/429 responses
@@ -192,8 +192,8 @@ final readonly class Client
 
     /**
      * Queries the audit log — every create, read, update, and delete call is
-     * recorded here. Needs no credential. Filters combine with AND when more than
-     * one is given.
+     * recorded here. Requires a credential: a write token, since a consumer read
+     * token is refused. Filters combine with AND when more than one is given.
      *
      * hush-hush's `/audit-log` endpoint has no pagination parameters, so this
      * always returns the full matching result set as a single array, never a page
@@ -207,6 +207,9 @@ final readonly class Client
      *     timestamp range.
      *
      * @return AuditLogEntry[]
+     *
+     * @throws ApiException If the server responds with anything other than 200
+     *                      (e.g. 401 without a credential).
      */
     public function queryAuditLog(array $filter = []): array
     {

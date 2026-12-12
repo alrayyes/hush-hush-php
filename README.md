@@ -32,16 +32,16 @@ $client->createObject('my-first-secret', 'already-sealed-ciphertext');
 $value = $client->getObject('my-first-secret');
 echo 'got ' . strlen($value) . " bytes of sealed ciphertext\n";
 
-// The audit log records every read and write; querying it needs no
-// credential either, and returns the full matching result set (there's
+// The audit log records every read and write. Querying it needs the
+// credential above (a write token, not a consumer read token). It returns the full matching result set (there's
 // no pagination on this endpoint).
 foreach ($client->queryAuditLog() as $entry) {
     echo $entry->getAction() . ' ' . $entry->getObjectId() . ' ' . $entry->getTimestamp()->format(DATE_ATOM) . "\n";
 }
 ```
 
-The API key is only required for write operations (create/update/delete);
-reads (get, used-by, audit-log query) work without one. A per-call `$caller`
+The API key is required for write operations (create/update/delete) and for
+the audit log; get and used-by work without one. A per-call `$caller`
 argument, accepted by create/get/update/delete, is optional. See the
 [full API reference](https://alrayyes.github.io/hush-hush-php/) for
 everything else. The latest green run's test and coverage reports are at

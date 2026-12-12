@@ -202,6 +202,32 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
+    public function sendsTheApiKeyWhenQueryingTheAuditLog(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(200, [], '[]')], $history, 'token');
+
+        $client->queryAuditLog();
+
+        self::assertSame('Bearer token', $history[0]['request']->getHeaderLine('Authorization'));
+    }
+
+    #[Test]
+    public function raisesTypedUnauthorizedErrorWhenQueryingTheAuditLogWithoutACredential(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(401, [], '{"error":"unauthorized"}')], $history);
+
+        try {
+            $client->queryAuditLog();
+            self::fail('expected an ApiException');
+        } catch (ApiException $e) {
+            self::assertSame(401, $e->status());
+            self::assertFalse($history[0]['request']->hasHeader('Authorization'));
+        }
+    }
+
+    #[Test]
     public function raisesTypedErrorWithStatusAndParsedBodyForNonRetryable4xx(): void
     {
         $client = self::mockedClient([
