@@ -1,5 +1,25 @@
 # Changelog
 
+## [7.0.3](https://github.com/alrayyes/hush-hush-php/compare/v7.0.2...v7.0.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* regenerate client from updated hush-hush spec ([#396](https://github.com/alrayyes/hush-hush-php/issues/396)) ([93b9896](https://github.com/alrayyes/hush-hush-php/commit/93b989689eb9b93ae0e0e1fac1eedbddb48f3e89))
+
+## [7.0.2](https://github.com/alrayyes/hush-hush-php/compare/v7.0.1...v7.0.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump the php-dependencies group with 4 updates ([#385](https://github.com/alrayyes/hush-hush-php/issues/385)) ([577bf91](https://github.com/alrayyes/hush-hush-php/commit/577bf9101048195e7c201b385a06dd716aa0edf3))
+* regenerate client from updated hush-hush spec ([#393](https://github.com/alrayyes/hush-hush-php/issues/393)) ([03010c7](https://github.com/alrayyes/hush-hush-php/commit/03010c7d8896c13aa07de1cae30373eb4f80ba20))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @biomejs/biome ([#386](https://github.com/alrayyes/hush-hush-php/issues/386)) ([a0ff74b](https://github.com/alrayyes/hush-hush-php/commit/a0ff74b76995a4214304d439a2e1b3de696fb809))
+
 ## [7.0.1](https://github.com/alrayyes/hush-hush-php/compare/v7.0.0...v7.0.1) (2026-12-06)
 
 

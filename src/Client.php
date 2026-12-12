@@ -42,7 +42,7 @@ final readonly class Client
      * @param null|string          $apiKey     Bearer credential: a write token for create/update/delete and
      *                                         the audit log; get also takes a consumer read token. Falls back
      *                                         to the `HUSH_HUSH_API_KEY` environment variable when not
-     *                                         supplied. Health and used-by need no credential.
+     *                                         supplied. Used-by works without one, and so does health.
      * @param float                $timeout    per-request timeout, in seconds
      * @param int                  $maxRetries maximum retry attempts for network failures and 5xx/429 responses
      * @param null|ClientInterface $httpClient Override for the underlying HTTP client, mainly for tests.
@@ -122,7 +122,8 @@ final readonly class Client
      *                            self-reported identity
      *
      * @throws ApiException If the server responds with anything other than 200
-     *                      (e.g. 404 if no object exists under that slug).
+     *                      (e.g. 401 without a credential, 404 if no object exists
+     *                      under that slug).
      */
     public function getObject(string $slug, ?string $caller = null): string
     {
