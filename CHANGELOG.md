@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.0.9](https://github.com/alrayyes/hush-hush-php/compare/v7.0.8...v7.0.9) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump the php-dependencies group with 4 updates ([#407](https://github.com/alrayyes/hush-hush-php/issues/407)) ([e7e4058](https://github.com/alrayyes/hush-hush-php/commit/e7e40585664181dccd30982a9f4a3e009693fd85))
+* regenerate client from updated hush-hush spec ([#411](https://github.com/alrayyes/hush-hush-php/issues/411)) ([5c65306](https://github.com/alrayyes/hush-hush-php/commit/5c65306ae4079fe93ef5dfb4aacc9e8aa60bfde9))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump lefthook from 2.2.4 to 2.3.2 in the tooling group ([#408](https://github.com/alrayyes/hush-hush-php/issues/408)) ([3088f77](https://github.com/alrayyes/hush-hush-php/commit/3088f7733d11fb8661c6c6557bbbdec55e8496ab))
+
 ## [7.0.8](https://github.com/alrayyes/hush-hush-php/compare/v7.0.7...v7.0.8) (2026-12-12)
 
 
