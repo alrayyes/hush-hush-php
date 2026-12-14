@@ -30,9 +30,9 @@ The SDK SHALL expose typed methods for creating, retrieving, updating, and delet
 - **WHEN** a caller invokes the get method on a client constructed without a credential
 - **THEN** the call fails with the server's 401, since hush-hush requires a write token, a session, or a consumer read token for a consumer in the object's `used_by`
 
-#### Scenario: Used-by works without a credential
+#### Scenario: Used-by needs a credential
 - **WHEN** a caller invokes the used-by method on a client constructed without a credential
-- **THEN** the call succeeds, since hush-hush requires no credential on that path
+- **THEN** the call fails with the server's 401, since hush-hush requires a write token, a session, or a consumer read token for a consumer in the object's `used_by`
 
 ### Requirement: Audit log query
 The SDK SHALL expose a typed method for querying the audit log with optional `object_id`/`caller`/`actor`/`from`/`to` filters and `limit`/`cursor`/`after`/`before`/`sort`/`order` paging options. One call SHALL return one page as a single typed array, 50 entries unless `limit` says otherwise. The method SHALL use the same credential as a write, since hush-hush requires one on that path. The SDK SHALL NOT offer an `Iterator` that follows pages.
