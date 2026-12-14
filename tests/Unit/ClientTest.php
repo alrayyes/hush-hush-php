@@ -161,6 +161,17 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
+    public function sendsTheApiKeyOnTheUsedByCall(): void
+    {
+        $history = [];
+        $client = self::mockedClient([new Response(200, [], '{"used_by":[]}')], $history, 'token');
+
+        $client->getObjectUsedBy('my-object');
+
+        self::assertSame('Bearer token', $history[0]['request']->getHeaderLine('Authorization'));
+    }
+
+    #[Test]
     public function sendsAuditLogFiltersAsQueryParametersAndReturnsMatchingEntries(): void
     {
         $history = [];

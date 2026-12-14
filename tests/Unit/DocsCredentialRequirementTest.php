@@ -27,7 +27,7 @@ final class DocsCredentialRequirementTest extends TestCase
 
         self::assertStringNotContainsString('Get needs no credential', $readme);
         self::assertStringContainsString('consumer read token', $readme);
-        self::assertStringContainsString('used-by works without one', $readme);
+        self::assertStringNotContainsString('used-by works without one', $readme);
     }
 
     #[Test]
@@ -45,8 +45,18 @@ final class DocsCredentialRequirementTest extends TestCase
         $docblock = self::docblock('__construct');
 
         self::assertStringNotContainsString('Read paths (get, used-by, audit-log query) need', $docblock);
-        self::assertStringContainsString('works without one', $docblock);
+        self::assertStringNotContainsString('Used-by works without one', $docblock);
+        self::assertStringContainsString('health works without one', $docblock);
         self::assertStringContainsString('consumer read token', $docblock);
+    }
+
+    #[Test]
+    public function usedByDocblockSaysItNeedsACredential(): void
+    {
+        $docblock = self::docblock('getObjectUsedBy');
+
+        self::assertStringNotContainsString('Needs no credential', $docblock);
+        self::assertStringContainsString('Requires a credential', $docblock);
     }
 
     #[Test]
@@ -59,9 +69,8 @@ final class DocsCredentialRequirementTest extends TestCase
     }
 
     #[Test]
-    public function usedByStillWorksWithoutACredential(): void
+    public function healthStillWorksWithoutACredential(): void
     {
-        self::assertStringContainsString('Needs no credential', self::docblock('getObjectUsedBy'));
         self::assertStringContainsString('Needs no credential', self::docblock('health'));
     }
 
