@@ -69,6 +69,14 @@ final class DocsCredentialRequirementTest extends TestCase
     }
 
     #[Test]
+    public function specDoesNotSayUsedByWorksWithoutACredential(): void
+    {
+        $spec = self::read('openspec/specs/sdk-php/spec.md');
+
+        self::assertStringNotContainsString('Used-by works without a credential', $spec);
+    }
+
+    #[Test]
     public function healthStillWorksWithoutACredential(): void
     {
         self::assertStringContainsString('Needs no credential', self::docblock('health'));
