@@ -203,6 +203,35 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
+    public function sendsAuditLogActionAndNotActionAsRepeatedQueryParameters(): void
+    {
+        $history = [];
+        $client = self::mockedClient([
+            new Response(200, [], '[]'),
+        ], $history);
+
+        $client->queryAuditLog(['action' => ['create', 'update'], 'notAction' => ['read']]);
+
+        $query = urldecode($history[0]['request']->getUri()->getQuery());
+        self::assertStringContainsString('action=create&action=update', $query);
+        self::assertStringContainsString('not_action=read', $query);
+    }
+
+    #[Test]
+    public function omitsAuditLogActionFiltersWhenEmpty(): void
+    {
+        $history = [];
+        $client = self::mockedClient([
+            new Response(200, [], '[]'),
+        ], $history);
+
+        $client->queryAuditLog(['action' => [], 'notAction' => null]);
+
+        $query = $history[0]['request']->getUri()->getQuery();
+        self::assertStringNotContainsString('action', $query);
+    }
+
+    #[Test]
     public function sendsAuditLogFromAndToAsIso8601QueryParameters(): void
     {
         $history = [];

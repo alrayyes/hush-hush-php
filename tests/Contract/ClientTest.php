@@ -75,4 +75,11 @@ final class ClientTest extends TestCase
         $entries = $this->client->queryAuditLog(['objectId' => 'contract-test-object']);
         self::assertIsArray($entries);
     }
+
+    #[Test]
+    public function queriesTheAuditLogByAction(): void
+    {
+        $entries = $this->client->queryAuditLog(['action' => ['create', 'update'], 'notAction' => ['read']]);
+        self::assertIsArray($entries);
+    }
 }

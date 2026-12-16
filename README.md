@@ -49,6 +49,9 @@ do {
 `queryAuditLog` also takes `after`, `before`, `sort` (`object_id`, `action` or
 `actor`) and `order` (`asc` or `desc`).
 
+`action` and `notAction` take lists of actions to keep or drop, so
+`['notAction' => ['read']]` is everything except reads.
+
 The API key is required for write operations (create/update/delete), get,
 used-by and the audit log; only health works without one. A consumer read
 token also works for get and used-by. A per-call `$caller`

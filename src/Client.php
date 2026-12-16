@@ -206,6 +206,7 @@ final readonly class Client
      *
      * @param array{
      *     objectId?: string, caller?: string, actor?: string, from?: string, to?: string,
+     *     action?: list<string>, notAction?: list<string>,
      *     limit?: int, cursor?: int, after?: int, before?: int,
      *     sort?: 'action'|'actor'|'object_id', order?: 'asc'|'desc'
      * } $filter
@@ -217,6 +218,10 @@ final readonly class Client
      *     what follows that entry in the chosen order. `after`/`before` bound
      *     the entry ids; they do not follow `sort`, so page with `cursor`.
      *     `sort` orders the whole log by a column, `order` gives the direction.
+     *     `action` keeps entries with any of those actions and `notAction`
+     *     drops them (`['read']` is everything except reads), sent repeated. With
+     *     both, an entry must match `action` and not `notAction`, so naming one
+     *     action in both gives an empty page, not an error.
      *
      * @return AuditLogEntry[] one page of matching entries
      *
@@ -232,6 +237,8 @@ final readonly class Client
                 $filter['objectId'] ?? null,
                 $filter['caller'] ?? null,
                 $filter['actor'] ?? null,
+                self::actions($filter['action'] ?? null),
+                self::actions($filter['notAction'] ?? null),
                 // Iso8601DateTime, not \DateTime — see its docblock for why a
                 // plain \DateTime crashes ObjectSerializer here.
                 isset($filter['from']) ? new Iso8601DateTime($filter['from']) : null,
@@ -250,6 +257,20 @@ final readonly class Client
 
             return $result;
         });
+    }
+
+    /**
+     * @param null|list<string> $names
+     *
+     * @return null|list<AuditActionValue> null when there is nothing to send
+     */
+    private static function actions(?array $names): ?array
+    {
+        if (null === $names || [] === $names) {
+            return null;
+        }
+
+        return array_map(static fn (string $name): AuditActionValue => new AuditActionValue($name), $names);
     }
 
     /**
