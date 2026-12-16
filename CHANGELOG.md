@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.1.0](https://github.com/alrayyes/hush-hush-php/compare/v7.0.22...v7.1.0) (2026-12-16)
+
+
+### Features
+
+* **auditlog:** filter by action and not_action ([#443](https://github.com/alrayyes/hush-hush-php/issues/443)) ([9f2fa0e](https://github.com/alrayyes/hush-hush-php/commit/9f2fa0e60a3911e681d8a28c49c79fe5344819b1))
+
 ## [7.0.22](https://github.com/alrayyes/hush-hush-php/compare/v7.0.21...v7.0.22) (2026-12-15)
 
 
