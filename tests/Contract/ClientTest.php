@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
  *
  * Run locally with:
  *   docker run -d -p 4010:4010 -v "$(pwd)/hush-hush/api:/spec:ro" \
- *     stoplight/prism:5 mock -h 0.0.0.0 -m false /spec/openapi.yaml
+ *     stoplight/prism:5 mock -h 0.0.0.0 -m false /spec/openapi.sdk.yaml
  *
  * @internal
  */
@@ -34,12 +34,6 @@ final class ClientTest extends TestCase
         }
 
         $this->client = new Client($baseUrl, 'prism-does-not-check-this');
-    }
-
-    #[Test]
-    public function reportsTheMockServerAsHealthy(): void
-    {
-        self::assertSame('ok', $this->client->health()->getStatus());
     }
 
     #[Test]

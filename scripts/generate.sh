@@ -16,7 +16,7 @@ rm -rf src/Generated
 docker run --rm -u "$(id -u):$(id -g)" \
   -v "$(pwd):/local" \
   "$GENERATOR_IMAGE" generate \
-  -i /local/hush-hush/api/openapi.yaml \
+  -i /local/hush-hush/api/openapi.sdk.yaml \
   -g php \
   -o /local/src/Generated \
   --invoker-package 'HushHush\Generated' \

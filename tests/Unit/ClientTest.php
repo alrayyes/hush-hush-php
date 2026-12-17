@@ -118,14 +118,6 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
-    public function repliesHealthAsUp(): void
-    {
-        $client = self::mockedClient([new Response(200, [], '{"status":"ok"}')]);
-
-        self::assertSame('ok', $client->health()->getStatus());
-    }
-
-    #[Test]
     public function replacesAnObjectsValue(): void
     {
         $history = [];

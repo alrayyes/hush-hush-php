@@ -53,7 +53,7 @@ do {
 `['notAction' => ['read']]` is everything except reads.
 
 The API key is required for write operations (create/update/delete), get,
-used-by and the audit log; only health works without one. A consumer read
+used-by and the audit log. A consumer read
 token also works for get and used-by. A per-call `$caller`
 argument, accepted by create/get/update/delete, is optional. See the
 [full API reference](https://alrayyes.github.io/hush-hush-php/) for
