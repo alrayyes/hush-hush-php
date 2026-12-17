@@ -10,14 +10,12 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use HushHush\Exception\ApiException;
 use HushHush\Generated\Api\AuditLogApi;
-use HushHush\Generated\Api\HealthApi;
 use HushHush\Generated\Api\ObjectsApi;
 use HushHush\Generated\ApiException as GeneratedApiException;
 use HushHush\Generated\Configuration;
 use HushHush\Generated\Model\AuditLogEntry;
 use HushHush\Generated\Model\CreateObjectRequest;
 use HushHush\Generated\Model\Error;
-use HushHush\Generated\Model\Health;
 use HushHush\Generated\Model\ObjectMetadata;
 use HushHush\Generated\Model\UpdateObjectRequest;
 use HushHush\Generated\Model\UsedBy;
@@ -34,7 +32,6 @@ final readonly class Client
     private const DEFAULT_MAX_RETRIES = 3;
 
     private ObjectsApi $objectsApi;
-    private HealthApi $healthApi;
     private AuditLogApi $auditLogApi;
 
     /**
@@ -42,7 +39,7 @@ final readonly class Client
      * @param null|string          $apiKey     Bearer credential: a write token for create/update/delete and
      *                                         the audit log; get also takes a consumer read token. Falls back
      *                                         to the `HUSH_HUSH_API_KEY` environment variable when not
-     *                                         supplied. Only health works without one.
+     *                                         supplied.
      * @param float                $timeout    per-request timeout, in seconds
      * @param int                  $maxRetries maximum retry attempts for network failures and 5xx/429 responses
      * @param null|ClientInterface $httpClient Override for the underlying HTTP client, mainly for tests.
@@ -67,14 +64,7 @@ final readonly class Client
         $client = $httpClient ?? self::buildHttpClient($timeout, $maxRetries);
 
         $this->objectsApi = new ObjectsApi($client, $configuration);
-        $this->healthApi = new HealthApi($client, $configuration);
         $this->auditLogApi = new AuditLogApi($client, $configuration);
-    }
-
-    /** Answers whether the server process is up. Needs no credential. */
-    public function health(): Health
-    {
-        return $this->call(fn () => $this->healthApi->health());
     }
 
     /**
