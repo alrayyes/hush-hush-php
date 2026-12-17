@@ -1,5 +1,16 @@
 # Changelog
 
+## [8.0.0](https://github.com/alrayyes/hush-hush-php/compare/v7.1.1...v8.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* Client::health() and the Health model are removed.
+
+### Features
+
+* generate from the filtered sdk spec ([#448](https://github.com/alrayyes/hush-hush-php/issues/448)) ([271e3de](https://github.com/alrayyes/hush-hush-php/commit/271e3de8722ac5056a92c1d4b8f735eec14393a5))
+
 ## [7.1.1](https://github.com/alrayyes/hush-hush-php/compare/v7.1.0...v7.1.1) (2026-12-17)
 
 
