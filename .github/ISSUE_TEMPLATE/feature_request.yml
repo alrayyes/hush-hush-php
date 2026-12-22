@@ -1,6 +1,6 @@
 name: Feature request
 description: New capability or request for the SDK
-labels: ["kind/feature"]
+labels: ["enhancement"]
 body:
   - type: textarea
     id: description
