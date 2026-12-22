@@ -1,5 +1,18 @@
 # Changelog
 
+## [8.0.1](https://github.com/alrayyes/hush-hush-php/compare/v8.0.0...v8.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** bump the php-dependencies group across 1 directory with 4 updates ([#455](https://github.com/alrayyes/hush-hush-php/issues/455)) ([f5294a9](https://github.com/alrayyes/hush-hush-php/commit/f5294a97d31948059c16abae96b923a3c8f586a5))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump the tooling group with 2 updates ([#453](https://github.com/alrayyes/hush-hush-php/issues/453)) ([1a71db6](https://github.com/alrayyes/hush-hush-php/commit/1a71db65c70586f7842fa07dc99e8f8ba2aaa6fd))
+* **github:** label issue forms with the standard set ([#459](https://github.com/alrayyes/hush-hush-php/issues/459)) ([161a147](https://github.com/alrayyes/hush-hush-php/commit/161a1471c825e48fc5cbf999294696b163635224)), refs [#458](https://github.com/alrayyes/hush-hush-php/issues/458)
+
 ## [8.0.0](https://github.com/alrayyes/hush-hush-php/compare/v7.1.1...v8.0.0) (2026-12-17)
 
 
