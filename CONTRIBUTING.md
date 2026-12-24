@@ -94,6 +94,15 @@ owned by this repo, and here only for its spec-first
 belongs in hush-hush, and this repo picks it up on the next scheduled
 regeneration (`.github/workflows/codegen.yml`).
 
+## Dead code
+
+`composer dead-code` runs
+[dead-code-detector](https://github.com/shipmonk-rnd/dead-code-detector) over
+PHPStan, with `phpstan-dead-code.neon`. It's report only: this is a library, so
+its public API has no caller but the tests and shows up in the list. A finding
+never fails CI. A run that didn't finish does. The extension is kept out of the
+gating `composer phpstan` run by not being included there.
+
 ## Commit messages
 
 [Conventional Commits](https://www.conventionalcommits.org/):

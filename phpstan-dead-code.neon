@@ -1,0 +1,13 @@
+# Report-only dead-code run, apart from the gating one: the public API of a
+# library has no caller but the tests, so everything in it shows up.
+includes:
+    - phpstan.dist.neon
+    - vendor/shipmonk/dead-code-detector/rules.neon
+parameters:
+    # The excluder needs the tests among the paths, to leave them out as users.
+    paths:
+        - tests
+    shipmonkDeadCode:
+        usageExcluders:
+            tests:
+                enabled: true

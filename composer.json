@@ -24,6 +24,7 @@
     "phpunit/phpunit": "13.5.4",
     "rector/rector": "2.9.6",
     "roave/security-advisories": "dev-latest",
+    "shipmonk/dead-code-detector": "1.6.1",
     "squizlabs/php_codesniffer": "4.0.4"
   },
   "minimum-stability": "dev",
@@ -53,6 +54,7 @@
     "codegen": "bash scripts/generate.sh",
     "cs-fixer:fix": "php-cs-fixer fix",
     "cs-fixer:lint": "php-cs-fixer fix --dry-run --diff",
+    "dead-code": "bash scripts/dead-code.sh",
     "infection": "infection --threads=max --test-framework-options=\"--testsuite unit\"",
     "normalize:fix": "composer normalize",
     "normalize:lint": "composer normalize --dry-run",
