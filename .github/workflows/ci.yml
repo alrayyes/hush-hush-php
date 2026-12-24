@@ -122,6 +122,9 @@ jobs:
       - run: sh scripts/test-composer-sh.sh
       - run: bash scripts/test-diff-step.sh
       - run: vendor/bin/phpstan analyse --memory-limit=512M
+      # Report only: lists dead code and fails only if the run broke.
+      - name: dead code (report only)
+        run: scripts/dead-code.sh
       - run: vendor/bin/phpmd src text phpmd.xml.dist --exclude src/Generated
       - run: vendor/bin/phpcs
       - run: vendor/bin/php-cs-fixer fix --dry-run --diff
