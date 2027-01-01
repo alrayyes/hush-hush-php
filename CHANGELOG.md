@@ -1,5 +1,20 @@
 # Changelog
 
+## [8.0.2](https://github.com/alrayyes/hush-hush-php/compare/v8.0.1...v8.0.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** bump the php-dependencies group across 1 directory with 3 updates ([#472](https://github.com/alrayyes/hush-hush-php/issues/472)) ([c6f6376](https://github.com/alrayyes/hush-hush-php/commit/c6f637669e6fb4ce86ce9b58e3e7350e25e84e2f))
+* **deps:** bump the php-dependencies group with 12 updates ([#466](https://github.com/alrayyes/hush-hush-php/issues/466)) ([78c81d8](https://github.com/alrayyes/hush-hush-php/commit/78c81d85ad0b04ceaf1c97e5834b140b9b5f194c))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @biomejs/biome ([#470](https://github.com/alrayyes/hush-hush-php/issues/470)) ([4e0304c](https://github.com/alrayyes/hush-hush-php/commit/4e0304ce763205d5c70255272c116fd19a105fa5))
+* **deps-dev:** bump symfony/console ([#473](https://github.com/alrayyes/hush-hush-php/issues/473)) ([63a1909](https://github.com/alrayyes/hush-hush-php/commit/63a1909893c5e6cb4c6d1b6e512228da989dbec4))
+* **deps-dev:** bump the tooling group across 1 directory with 2 updates ([#468](https://github.com/alrayyes/hush-hush-php/issues/468)) ([333f921](https://github.com/alrayyes/hush-hush-php/commit/333f921a89979531c1f3793f011ec3f7f9c35812))
+
 ## [8.0.1](https://github.com/alrayyes/hush-hush-php/compare/v8.0.0...v8.0.1) (2026-12-22)
 
 
